@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Chelsy 💖</title>
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+}
+
+body {
+    background: radial-gradient(circle at top, #ff758c, #1e3c72);
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    opacity: 0;
+    transition: opacity 2s;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.show {
+    opacity: 1;
+}
+
+.slide p {
+    font-size: 22px;
+    max-width: 600px;
+}
+
+.galeria {
+    display: flex;
+    gap: 10px;
+}
+
+.galeria img {
+    width: 200px;
+    border-radius: 15px;
+}
+
+/* botón música */
+#btnMusica {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 20;
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: none;
+    background: white;
+    color: #ff4f81;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* pantalla final */
+#pantallaFinal {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    opacity: 0;
+    transition: 3s;
+    z-index: 10;
+}
+</style>
+</head>
+
+<body>
+
+<button id="btnMusica" onclick="iniciarMusica()">🎵 Activar música</button>
+
+<audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<div id="s1" class="slide"><p>💖 Chelsy… 💖</p></div>
+
+<div id="s2" class="slide"><p>
+Hoy celebro tu vida…  
+porque Dios decidió que el mundo necesitaba alguien como tú ✨
+</p></div>
+
+<div id="s3" class="slide"><p>
+Y entre tantas personas…  
+Él permitió que nuestros caminos se cruzaran 🙏  
+y eso es algo que nunca dejaré de agradecer
+</p></div>
+
+<div id="s4" class="slide"><p>
+A veces quizás no lo ves…  
+pero eres una mujer increíble,  
+de esas que dejan huella en el corazón 💖
+</p></div>
+
+<!-- NOMBRE -->
+<div id="s5" class="slide">
+    <p id="nombre"></p>
+    <p id="significado"></p>
+</div>
+
+<!-- FOTOS -->
+<div id="s6" class="slide galeria">
+    <img src="foto1.jpg.webp">
+    <img src="foto2.jpg.webp">
+    <img src="foto3.jpg.jpg">
+</div>
+
+<!-- FINAL -->
+<div id="s7" class="slide">
+    <p id="finalText"></p>
+</div>
+
+</div>
+
+<div id="pantallaFinal">TE AMO 💖</div>
+
+<script>
+let slides = ["s1","s2","s3","s4","s5","s6","s7"];
+let i = 0;
+
+function mostrarSlide() {
+    if (i > 0) {
+        document.getElementById(slides[i-1]).classList.remove("show");
+    }
+
+    document.getElementById(slides[i]).classList.add("show");
+
+    if (slides[i] === "s5") {
+        setTimeout(animarNombre, 1000);
+    }
+
+    if (slides[i] === "s7") {
+        setTimeout(animarFinal, 1000);
+    }
+
+    let tiempo = 7000;
+
+    if (slides[i] === "s5") {
+        tiempo = 13000;
+    }
+
+    i++;
+
+    if (i < slides.length) {
+        setTimeout(mostrarSlide, tiempo);
+    } else {
+        setTimeout(mostrarPantallaFinal, 9000);
+    }
+}
+
+setTimeout(mostrarSlide, 1000);
+
+// música
+function iniciarMusica() {
+    document.getElementById("musica").play();
+}
+
+// nombre animado
+function animarNombre() {
+    const nombre = "CHELSY";
+    const significado = [
+        "C - Compasiva 💖",
+        "H - Hermosa ✨",
+        "E - Especial 💫",
+        "L - Luz 🌟",
+        "S - Sabia 🙏",
+        "Y - Y única 💕"
+    ];
+
+    let i = 0;
+
+    function escribirLetra() {
+        if (i < nombre.length) {
+            document.getElementById("nombre").innerHTML += nombre[i] + " ";
+            i++;
+            setTimeout(escribirLetra, 900);
+        } else {
+            setTimeout(mostrarSignificado, 1200);
+        }
+    }
+
+    function mostrarSignificado() {
+        let j = 0;
+
+        function escribirLinea() {
+            if (j < significado.length) {
+                document.getElementById("significado").innerHTML += significado[j] + "<br>";
+                j++;
+                setTimeout(escribirLinea, 800);
+            }
+        }
+
+        escribirLinea();
+    }
+
+    escribirLetra();
+}
+
+// final animado
+function animarFinal() {
+    const texto = `❤️ Feliz cumpleaños, mi amor ❤️
+
+Hoy no solo celebro el día en que naciste…
+celebro la bendición que eres en mi vida.
+
+Eres respuesta de Dios,
+eres paz en medio de mis días,
+y eres una de las cosas más hermosas
+que me han pasado.
+
+Gracias por ser tú…
+por tu amor,
+por tu fe,
+por tu forma tan única de existir.
+
+Te amo muchísimo, Chelsy 💖
+
+Y si pudiera pedirle algo más a Dios…
+sería seguir caminando a tu lado.`;
+
+    let i = 0;
+
+    function escribir() {
+        if (i < texto.length) {
+            document.getElementById("finalText").innerHTML += texto.charAt(i);
+            i++;
+            setTimeout(escribir, 35);
+        }
+    }
+
+    escribir();
+}
+
+// pantalla final
+function mostrarPantallaFinal() {
+    document.getElementById("pantallaFinal").style.opacity = 1;
+}
+</script>
+
+</body>
+</html>
